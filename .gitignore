@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.pnp/
+
+# builds
+.next/
+out/
+dist/
+build/
+coverage/
+
+# turbo
+.turbo/
+
+# playwright
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+apps/web/playwright/.cache/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+pnpm-debug.log*
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# stray zero-byte lock files left behind by sandboxed dev-tool sessions
+/_tmp_*
+
+# prisma
+packages/db/generated/
