@@ -1,0 +1,92 @@
+/**
+ * Prismshot design tokens — "Darkroom" identity.
+ * Warm near-black graphite, monochrome controls, one sharp amber accent
+ * (a darkroom safelight). Color belongs to the user's artwork, not the chrome.
+ * The :root scope IS the dark theme. `.light` opts into the light theme.
+ */
+
+:root {
+  /* Surfaces — warm graphite, not blue-tinted */
+  --background: oklch(0.135 0.004 80);
+  --surface: oklch(0.165 0.005 80);
+  --card: oklch(0.19 0.005 80);
+  --popover: oklch(0.19 0.005 80);
+
+  /* Text */
+  --foreground: oklch(0.92 0.006 85);
+  --card-foreground: oklch(0.92 0.006 85);
+  --popover-foreground: oklch(0.92 0.006 85);
+  --muted: oklch(0.23 0.006 80);
+  --muted-foreground: oklch(0.63 0.01 80);
+
+  /* Brand — the amber beam. Dark text on amber for contrast. */
+  --primary: oklch(0.78 0.155 70);
+  --primary-foreground: oklch(0.17 0.02 70);
+  --accent: oklch(0.78 0.155 70);
+  --accent-foreground: oklch(0.17 0.02 70);
+
+  /* Semantic */
+  --secondary: oklch(0.245 0.006 80);
+  --secondary-foreground: oklch(0.92 0.006 85);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.985 0.002 27);
+  --success: oklch(0.72 0.15 155);
+  --warning: oklch(0.78 0.155 70);
+
+  /* Lines & focus */
+  --border: oklch(0.26 0.007 80);
+  --input: oklch(0.26 0.007 80);
+  --ring: oklch(0.78 0.155 70);
+
+  /* Geometry */
+  --radius: 0.5rem;
+
+  /* Brand gradient — hot light: deep amber → gold → white-hot */
+  --prism-from: oklch(0.68 0.18 50);
+  --prism-via: oklch(0.79 0.16 75);
+  --prism-to: oklch(0.88 0.11 95);
+
+  color-scheme: dark;
+}
+
+.light {
+  --background: oklch(0.975 0.004 85);
+  --surface: oklch(0.955 0.005 85);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+
+  --foreground: oklch(0.22 0.008 80);
+  --card-foreground: oklch(0.22 0.008 80);
+  --popover-foreground: oklch(0.22 0.008 80);
+  --muted: oklch(0.93 0.006 85);
+  --muted-foreground: oklch(0.5 0.01 80);
+
+  --primary: oklch(0.55 0.16 55);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --accent: oklch(0.55 0.16 55);
+  --accent-foreground: oklch(0.985 0.005 85);
+
+  --secondary: oklch(0.93 0.006 85);
+  --secondary-foreground: oklch(0.26 0.008 80);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.985 0.002 27);
+  --success: oklch(0.58 0.15 155);
+  --warning: oklch(0.66 0.15 70);
+
+  --border: oklch(0.89 0.006 85);
+  --input: oklch(0.89 0.006 85);
+  --ring: oklch(0.55 0.16 55);
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
