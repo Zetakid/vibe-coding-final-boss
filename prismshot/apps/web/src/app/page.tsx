@@ -45,7 +45,7 @@ export default function HomePage() {
             </Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
-            <a href="https://github.com" rel="noreferrer" target="_blank">
+            <a href="https://github.com/Sahaspuria/vibe-coding-final-boss" rel="noreferrer" target="_blank">
               <BrandIcon slug="github" variant="light" alt="GitHub" /> Star on GitHub
             </a>
           </Button>
