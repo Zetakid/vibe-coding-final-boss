@@ -39,7 +39,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # `version` is explicit rather than left to auto-detection — that reads
+      # the repo ROOT's package.json, which belongs to this multi-project
+      # repo and has no `packageManager` field of its own (only
+      # prismshot/package.json does, one level down).
       - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
 
       - uses: actions/setup-node@v4
         with:
