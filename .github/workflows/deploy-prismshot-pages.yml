@@ -62,7 +62,14 @@ jobs:
           # Read by apps/web/next.config.ts to turn on `output: "export"` +
           # basePath — unset (and therefore a no-op) everywhere else,
           # including local dev, so this is the only place it's defined.
-          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss/prismshot
+          #
+          # This is `/vibe-coding-final-boss`, NOT `/vibe-coding-final-boss/prismshot`
+          # — the artifact uploaded below is the *contents* of `out/`, which
+          # becomes the whole Pages site root. GitHub already serves that
+          # root at `/vibe-coding-final-boss/` (the repo name), so adding
+          # `/prismshot` on top doesn't correspond to anything actually on
+          # disk — every asset 404/503'd until this was caught live.
+          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss
 
       # GitHub Pages runs everything through Jekyll by default, which ignores
       # any path starting with an underscore — Next's own `_next/` asset
