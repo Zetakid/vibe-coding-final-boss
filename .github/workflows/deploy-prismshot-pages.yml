@@ -7,11 +7,16 @@ name: Deploy Prismshot to GitHub Pages
 # currently inert; see the note left in this repo's history if it needs
 # reviving as a root-level workflow later.
 #
-# A GitHub repo can only serve ONE live Pages site. If another vibe-coded
-# project in this repo ever wants its own live sub-path too, it has to be
-# folded into THIS workflow (build it alongside prismshot, upload one
-# combined artifact with each app under its own folder) rather than added as
-# a second, independent deploy-pages workflow.
+# A GitHub repo can only serve ONE live Pages site, and the artifact
+# uploaded below becomes that entire site's root — there's no such thing as
+# "the repo's own sub-path" for free. So the build output is staged into a
+# `prismshot/` folder INSIDE the uploaded artifact (see "Stage output under
+# prismshot/" below), landing it at /vibe-coding-final-boss/prismshot/
+# rather than at the site root. If another vibe-coded project in this repo
+# ever wants its own live sub-path too, it has to be folded into THIS
+# workflow the same way — built alongside prismshot, staged into its own
+# sibling folder in the same artifact — rather than added as a second,
+# independent deploy-pages workflow.
 
 on:
   push:
@@ -62,24 +67,32 @@ jobs:
           # Read by apps/web/next.config.ts to turn on `output: "export"` +
           # basePath — unset (and therefore a no-op) everywhere else,
           # including local dev, so this is the only place it's defined.
-          #
-          # This is `/vibe-coding-final-boss`, NOT `/vibe-coding-final-boss/prismshot`
-          # — the artifact uploaded below is the *contents* of `out/`, which
-          # becomes the whole Pages site root. GitHub already serves that
-          # root at `/vibe-coding-final-boss/` (the repo name), so adding
-          # `/prismshot` on top doesn't correspond to anything actually on
-          # disk — every asset 404/503'd until this was caught live.
-          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss
+          # Must match wherever the "Stage output" step below actually
+          # places these files within the uploaded artifact.
+          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss/prismshot
+
+      # The uploaded artifact becomes the WHOLE Pages site, so prismshot's
+      # build output is copied into its own `prismshot/` folder inside a
+      # fresh staging directory, rather than uploading `out/` as the site
+      # root directly — that would leave nothing at /prismshot/ at all
+      # (confirmed live: every asset 404/503'd on the first deploy attempt).
+      # A second project would add an equivalent copy step into its own
+      # sibling folder here, in the same staging directory.
+      - name: Stage output under prismshot/
+        run: |
+          mkdir -p _site/prismshot
+          cp -r apps/web/out/. _site/prismshot/
 
       # GitHub Pages runs everything through Jekyll by default, which ignores
       # any path starting with an underscore — Next's own `_next/` asset
-      # folder would silently 404 without this.
+      # folder would silently 404 without this. One `.nojekyll` at the
+      # staging root covers the whole site, not just prismshot's folder.
       - name: Disable Jekyll processing
-        run: touch apps/web/out/.nojekyll
+        run: touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: prismshot/apps/web/out
+          path: prismshot/_site
 
   deploy:
     needs: build
