@@ -17,6 +17,12 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+// Explicitly prefixed rather than left root-relative — same reasoning as the
+// service worker registration below: this app is also served from a GitHub
+// Pages sub-path in production, and these two metadata fields are the only
+// asset references in the app that go through this exact string form.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: {
     default: "Prismshot — Beautiful code, refracted",
@@ -24,10 +30,10 @@ export const metadata: Metadata = {
   },
   description:
     "Open-source platform for beautiful code snippet graphics, animated code presentations, and developer visuals.",
-  manifest: "/manifest.json",
+  manifest: `${basePath}/manifest.json`,
   icons: {
-    icon: "/icon.svg",
-    apple: "/icons/icon-192.png",
+    icon: `${basePath}/icon.svg`,
+    apple: `${basePath}/icons/icon-192.png`,
   },
 };
 

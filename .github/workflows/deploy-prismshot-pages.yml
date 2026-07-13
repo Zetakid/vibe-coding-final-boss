@@ -1,0 +1,79 @@
+name: Deploy Prismshot to GitHub Pages
+
+# GitHub Actions only ever looks at .github/workflows at the REPO ROOT — this
+# file lives here (not inside prismshot/.github/workflows, which GitHub
+# Actions never reads) for that reason. prismshot/.github/workflows/ci.yml is
+# a leftover from when prismshot was its own standalone repo and is
+# currently inert; see the note left in this repo's history if it needs
+# reviving as a root-level workflow later.
+#
+# A GitHub repo can only serve ONE live Pages site. If another vibe-coded
+# project in this repo ever wants its own live sub-path too, it has to be
+# folded into THIS workflow (build it alongside prismshot, upload one
+# combined artifact with each app under its own folder) rather than added as
+# a second, independent deploy-pages workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prismshot/**"
+      - ".github/workflows/deploy-prismshot-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prismshot
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: prismshot/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static export
+        run: pnpm --filter web build
+        env:
+          # Read by apps/web/next.config.ts to turn on `output: "export"` +
+          # basePath — unset (and therefore a no-op) everywhere else,
+          # including local dev, so this is the only place it's defined.
+          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss/prismshot
+
+      # GitHub Pages runs everything through Jekyll by default, which ignores
+      # any path starting with an underscore — Next's own `_next/` asset
+      # folder would silently 404 without this.
+      - name: Disable Jekyll processing
+        run: touch apps/web/out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: prismshot/apps/web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
