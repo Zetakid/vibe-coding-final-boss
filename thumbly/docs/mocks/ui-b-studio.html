@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbly UI · B Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Anton&family=Cairo:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0D;--panel:rgba(24,24,28,.72);--panel-solid:#17171B;--el:#212127;--el2:#2B2B33;
+  --line:rgba(255,255,255,.09);--ink:#F4F4F6;--ink2:#A6A6B0;--ink3:#6E6E79;
+  --accent:#C6F135;--accent-ink:#0B0B0D;--accent-soft:rgba(198,241,53,.14);
+  --warn:#FFB020;--ok:#3DDC84;--danger:#FF5C5C;
+  --disp:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag{position:fixed;top:12px;left:12px;z-index:99;display:flex;gap:6px;align-items:center;font:600 11px Inter;background:#000a;backdrop-filter:blur(10px);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.tag a{color:var(--ink2);text-decoration:none}.tag b{color:var(--accent)}
+
+/* landing */
+.hero{min-height:560px;display:grid;place-items:center;text-align:center;padding:96px 16px 56px;position:relative;overflow:hidden;background:
+ radial-gradient(500px 300px at 15% 20%,rgba(198,241,53,.10),transparent 70%),
+ radial-gradient(600px 400px at 90% 80%,rgba(120,90,255,.12),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.hero>*{position:relative}
+.hero .k{font:600 11px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-family:var(--disp);font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(46px,9.5vw,116px)}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#7CF6C6);-webkit-background-clip:text;color:transparent}
+.hero p{margin:20px auto 26px;max-width:48ch;color:var(--ink2);font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;background:var(--el);border:1px solid var(--line);font-weight:600}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.sm{height:32px;padding:0 12px;border-radius:9px;font-size:12px}
+.kbd{font:500 10px 'JetBrains Mono';background:var(--el2);border:1px solid var(--line);border-radius:5px;padding:2px 5px;color:var(--ink2)}
+
+/* editor */
+.editor{position:relative;height:760px;margin:0 auto;max-width:1400px;overflow:hidden;border:1px solid var(--line);border-radius:22px;
+ background:#0E0E11 radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/20px 20px}
+.abs{position:absolute}
+.glass{background:var(--panel);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.tl{left:16px;top:16px;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px}
+.tl b{font-family:var(--disp);letter-spacing:-.02em}
+.tr{right:16px;top:16px;display:flex;align-items:center;gap:8px;padding:6px}
+.tools{left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:6px}
+.ib{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ink2);position:relative}
+.ib:hover{background:var(--el);color:var(--ink)}
+.ib.on{background:var(--accent);color:var(--accent-ink)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib .k{position:absolute;right:3px;bottom:2px;font:500 8px 'JetBrains Mono';opacity:.55}
+.stage{inset:0 296px 0 0;display:grid;place-items:center;padding-bottom:120px}
+.phone{position:relative;width:250px;aspect-ratio:9/16;border-radius:30px;padding:7px;background:#000;box-shadow:0 0 0 1px #2a2a30,0 40px 100px rgba(0,0,0,.6),0 0 120px rgba(198,241,53,.06)}
+.cover{position:relative;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#FFB347 0%,#FF5A1F 55%,#C2261B 100%);container-type:inline-size}
+.blob{position:absolute;left:50%;bottom:0;width:78%;aspect-ratio:1/1.15;transform:translateX(-50%);background:linear-gradient(#2b2320,#15100e);border-radius:50% 50% 8% 8%/45% 45% 8% 8%;box-shadow:0 0 0 2.2cqw #fff}
+.blob::after{content:"";position:absolute;left:50%;top:-24%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#2b2320;box-shadow:0 0 0 2.2cqw #fff}
+.hl{position:absolute;left:8cqw;right:8cqw;top:30%;font-family:Anton,Impact;text-transform:uppercase;color:#fff;font-size:17cqw;line-height:.92;-webkit-text-stroke:.8cqw #111;paint-order:stroke fill;text-shadow:1.4cqw 1.6cqw 0 #111}
+.hl em{font-style:normal;background:#FFE14A;color:#111;padding:0 2cqw;-webkit-text-stroke:0;text-shadow:none;display:inline-block;transform:rotate(-2deg)}
+.sel{position:absolute;left:6cqw;right:6cqw;top:28%;height:39%;border:1.5px solid var(--accent);pointer-events:none}
+.sel i{position:absolute;width:9px;height:9px;background:#0B0B0D;border:1.5px solid var(--accent);border-radius:2px}
+.sel i:nth-child(1){left:-5px;top:-5px}.sel i:nth-child(2){right:-5px;top:-5px}.sel i:nth-child(3){left:-5px;bottom:-5px}.sel i:nth-child(4){right:-5px;bottom:-5px}
+.sel u{position:absolute;left:0;top:-22px;text-decoration:none;font:600 9px Inter;background:var(--accent);color:#000;padding:2px 6px;border-radius:5px}
+.uz{position:absolute;display:none;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,176,32,.22) 0 6px,rgba(255,176,32,.08) 6px 12px);border:1px dashed var(--warn);align-items:center;justify-content:center;font:600 9px Inter;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.uz.t{left:0;right:0;top:0;height:14%}.uz.b{left:0;right:0;bottom:0;height:20%}.uz.r{right:0;top:44%;width:12%;height:36%}
+.safe .uz{display:flex}
+.gc{position:absolute;inset:0;display:none;pointer-events:none}.grid .gc{display:block}
+.gc .d{position:absolute;left:0;right:0;background:rgba(0,0,0,.66)}.gc .d1{top:0;height:12.5%}.gc .d2{bottom:0;height:12.5%}
+.gc .l{position:absolute;left:0;right:0;border-top:1.5px solid var(--accent)}.gc .l1{top:12.5%}.gc .l2{bottom:12.5%}
+.gray .cover{filter:grayscale(1)}
+.rulers{left:calc(50% - 148px);transform:translateX(-50%);bottom:84px;white-space:nowrap;display:flex;gap:6px;padding:5px}
+.seg{white-space:nowrap;height:30px;padding:0 12px;border-radius:9px;font-weight:500;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.seg[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.cmd{left:calc(50% - 148px);transform:translateX(-50%);bottom:16px;width:min(560px,calc(100% - 340px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:16px}
+.cmd input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;min-width:0}
+.cmd .spark{color:var(--accent)}
+.ctx{font:600 10px 'JetBrains Mono';color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.right{right:16px;top:70px;bottom:16px;width:280px;padding:14px;overflow:auto;border-radius:18px}
+.right h4{font:600 10px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:6px 0 10px;display:flex;justify-content:space-between}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--ink2)}
+.num{background:var(--el);border-radius:8px;height:30px;min-width:96px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font:500 12px 'JetBrains Mono';color:var(--ink)}
+.sws{display:flex;gap:6px}.sws i{width:20px;height:20px;border-radius:6px;border:1px solid var(--line)}.sws i.on{outline:2px solid var(--accent);outline-offset:1px}
+.pre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.pre div{aspect-ratio:1;border-radius:10px;background:var(--el);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;overflow:hidden}
+.pre div.on{border-color:var(--accent)}
+.lay{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px;border-radius:9px;color:var(--ink2)}
+.lay.on{background:var(--accent-soft);color:var(--ink)}
+.lay .t{width:22px;height:22px;border-radius:5px;background:var(--el2)}
+.lay .n{flex:1}.lay .w{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.score{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--el);margin-top:12px}
+.score b{font:700 22px var(--disp);color:var(--ok)}
+.toast{left:50%;transform:translateX(-50%);top:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;border-radius:12px;font-weight:500}
+.toast u{text-decoration:none;color:var(--accent);font-weight:600}
+@media(max-width:900px){.rulers,.cmd{left:50%;width:calc(100% - 32px)}.stage{inset:0}.right{display:none}.tools{top:auto;bottom:80px;transform:none;flex-direction:row;left:50%;translate:-50% 0}}
+.foot{padding:60px 16px;text-align:center;color:var(--ink3)}
+.wrap{padding:0 16px}
+</style>
+</head>
+<body>
+<div class="tag"><a href="ui-index.html">← All versions</a> · <b>B · Studio</b></div>
+
+<header class="hero"><div>
+  <div class="k">Reels covers · in your browser</div>
+  <h1>Say it.<br><span>Ship the cover.</span></h1>
+  <p>A pro-grade thumbnail studio that knows where Instagram crops your cover, and edits when you tell it to.</p>
+  <button class="btn pri">Open studio</button> <button class="btn">Templates <span class="kbd">T</span></button>
+</div></header>
+
+<div class="wrap"><div class="editor" id="ed">
+  <div class="abs glass tl"><b>thumbly</b><span style="color:var(--ink3)">/</span><span>Stop doing this</span><span class="kbd">Saved</span></div>
+  <div class="abs glass tr"><button class="ib" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="ib" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="btn sm">Preview ▾</button><button class="btn sm pri">Export <span class="kbd" style="background:#0002;border:0;color:#000">⌘E</span></button></div>
+  <div class="abs glass toast" style="top:76px;left:auto;right:312px;transform:none;display:none" id="toast">Headline made bigger <u>Undo</u></div>
+
+  <div class="abs glass tools">
+    <button class="ib on" aria-label="Select"><svg viewBox="0 0 24 24"><path d="m4 4 7 16 2.5-6.5L20 11z"/></svg><span class="k">V</span></button>
+    <button class="ib" aria-label="Text"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="k">T</span></button>
+    <button class="ib" aria-label="Image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg><span class="k">I</span></button>
+    <button class="ib" aria-label="Shape"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span class="k">S</span></button>
+    <button class="ib" aria-label="Stickers"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
+    <button class="ib" aria-label="Templates"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+  </div>
+
+  <div class="abs stage"><div class="phone"><div class="cover">
+    <div class="blob"></div><div class="hl" id="hl">Stop <em>doing</em> this</div>
+    <div class="sel"><u>Headline</u><i></i><i></i><i></i><i></i></div>
+    <div class="uz t">Top bar</div><div class="uz b">Caption + audio</div><div class="uz r"></div>
+    <div class="gc"><div class="d d1"></div><div class="d d2"></div><div class="l l1"></div><div class="l l2"></div></div>
+  </div></div></div>
+
+  <div class="abs glass rulers">
+    <button class="seg" data-t="safe" aria-pressed="false">◫ Safe zones</button>
+    <button class="seg" data-t="grid" aria-pressed="false">▦ 3:4 crop</button>
+    <button class="seg" data-t="gray" aria-pressed="false">◐ Gray</button>
+    <button class="seg" aria-pressed="false">▯ Phone size</button>
+    <span class="seg" style="color:var(--ink3);font:500 11px 'JetBrains Mono'">62%</span>
+  </div>
+
+  <div class="abs glass cmd"><span class="spark">✦</span><span class="ctx">@Headline</span><input id="pin" placeholder="Ask… “make this bigger and orange”" aria-label="Ask Thumbly"><span class="kbd">⌘K</span><button class="btn sm pri" id="go">Run</button></div>
+
+  <aside class="abs glass right">
+    <h4>Text <span>Anton</span></h4>
+    <div class="row">Size<div class="num">172<span style="color:var(--ink3)">px</span></div></div>
+    <div class="row">Fill<div class="sws"><i style="background:#fff" class="on"></i><i style="background:#FFE14A"></i><i style="background:#FF5A1F"></i><i style="background:#C6F135"></i></div></div>
+    <div class="row">Stroke<div class="num">8<span style="color:var(--ink3)">px</span></div></div>
+    <h4 style="margin-top:14px">Styles</h4>
+    <div class="pre">
+      <div class="on" style="font-family:Anton;color:#fff;-webkit-text-stroke:1px #000;text-shadow:2px 2px 0 #000">Aa</div>
+      <div style="font-family:Anton;background:linear-gradient(transparent 55%,#FFE14A 55%);color:#fff">Aa</div>
+      <div style="color:#7CF;text-shadow:0 0 8px #4af,0 0 16px #4af">Aa</div>
+      <div style="font-family:Cairo;font-weight:800;color:var(--accent)">عر</div>
+    </div>
+    <h4>Layers <span>3</span></h4>
+    <div class="lay on"><span class="t" style="background:#fff"></span><span class="n">Headline</span><span class="w" title="Overlaps caption zone"></span></div>
+    <div class="lay"><span class="t" style="background:#2b2320"></span><span class="n">Cutout</span></div>
+    <div class="lay"><span class="t" style="background:linear-gradient(135deg,#FFB347,#C2261B)"></span><span class="n">Background</span></div>
+    <div class="score"><b>92</b><div><strong style="color:var(--ink)">Readable at 110 px</strong><div style="color:var(--ink3);font-size:11px">Contrast 7.4:1</div></div></div>
+    <div class="score" style="background:rgba(255,176,32,.12)"><b style="color:var(--warn)">!</b><div><strong style="color:var(--ink)">Under the caption</strong><div style="color:var(--ink3);font-size:11px">Move up 120 px · <span style="color:var(--accent)">Fix</span></div></div></div>
+  </aside>
+</div></div>
+<div class="foot">B · Studio: dark, pro, floating panels, command-bar first. Try the toggles and the Run button.</div>
+
+<script>
+var ed=document.getElementById('ed'),hl=document.getElementById('hl'),sz=17,tt=document.getElementById('toast');
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!on));ed.classList.toggle(b.dataset.t,!on)}});
+document.getElementById('go').onclick=function(){var v=document.getElementById('pin').value.toLowerCase();
+ if(/big/.test(v)){sz=Math.min(sz+2,22);hl.style.fontSize=sz+'cqw'}
+ if(/orange/.test(v))hl.querySelector('em').style.background='#FF5A1F';
+ if(/yellow/.test(v))hl.querySelector('em').style.background='#FFE14A';
+ if(/lime|green/.test(v))hl.querySelector('em').style.background='#C6F135';
+ tt.style.display='flex';setTimeout(function(){tt.style.display='none'},2400)};
+</script>
+</body>
+</html>

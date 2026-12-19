@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbly UI · D Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Anton&family=Cairo:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16121F;--ink2:#5B5570;--ink3:#8F8AA3;--line:rgba(255,255,255,.7);--line2:rgba(22,18,31,.08);
+  --a1:#FF4D8D;--a2:#7A5CFF;--grad:linear-gradient(120deg,var(--a1),var(--a2));
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.85);
+  --ok:#17B26A;--warn:#F5A400;
+  --disp:'Plus Jakarta Sans','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{color:var(--ink);font:500 13px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
+ background:#F6F3FF;
+ background-image:radial-gradient(700px 500px at 8% 0%,#FFD3E6 0,transparent 60%),radial-gradient(700px 500px at 95% 15%,#D5CBFF 0,transparent 60%),radial-gradient(600px 500px at 50% 100%,#CDEBFF 0,transparent 60%);
+ background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+.tag{position:fixed;top:12px;left:12px;z-index:99;background:var(--glass2);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 11px Inter;box-shadow:0 6px 20px rgba(80,60,160,.12)}
+.tag a{color:var(--ink);text-decoration:none}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:0 10px 40px rgba(90,70,170,.14),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;font-weight:600;background:var(--glass2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(90,70,170,.12)}
+.btn.pri{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 26px rgba(122,92,255,.4)}
+.btn.sm{height:34px;padding:0 14px;font-size:12px}
+
+.hero{text-align:center;padding:100px 16px 44px;max-width:900px;margin:0 auto}
+.hero .pillnote{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;font-weight:600;margin-bottom:18px}
+.hero .pillnote i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.hero h1{font-family:var(--disp);font-weight:800;letter-spacing:-.05em;line-height:.95;font-size:clamp(44px,8.6vw,96px)}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;color:transparent}
+.hero p{margin:20px auto 26px;max-width:46ch;color:var(--ink2);font-size:17px}
+
+.editor{position:relative;max-width:1240px;height:760px;margin:0 auto;border-radius:32px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.15));border:1px solid var(--line);box-shadow:0 30px 80px rgba(90,70,170,.2)}
+.abs{position:absolute}
+.top{left:16px;right:16px;top:16px;height:52px;border-radius:20px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;z-index:5}
+.top b{font:800 16px var(--disp);letter-spacing:-.03em}
+.top .sp{flex:1}
+.ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:var(--ink2)}
+.ic:hover{background:rgba(255,255,255,.7)}
+.stage{inset:76px 320px 100px 16px;display:grid;place-items:center}
+.phone{height:100%;max-height:520px;aspect-ratio:9/16;border-radius:34px;padding:8px;background:linear-gradient(145deg,#2a2438,#0f0c17);box-shadow:0 40px 80px rgba(60,40,140,.35)}
+.cover{position:relative;height:100%;border-radius:27px;overflow:hidden;background:linear-gradient(160deg,#FFB347 0%,#FF5A1F 55%,#C2261B 100%);container-type:inline-size}
+.blob{position:absolute;left:50%;bottom:0;width:78%;aspect-ratio:1/1.15;transform:translateX(-50%);background:linear-gradient(#2b2320,#15100e);border-radius:50% 50% 8% 8%/45% 45% 8% 8%;box-shadow:0 0 0 2.2cqw #fff}
+.blob::after{content:"";position:absolute;left:50%;top:-24%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#2b2320;box-shadow:0 0 0 2.2cqw #fff}
+.hl{position:absolute;left:8cqw;right:8cqw;top:30%;font-family:Anton,Impact;text-transform:uppercase;color:#fff;font-size:17cqw;line-height:.92;-webkit-text-stroke:.8cqw #111;paint-order:stroke fill;text-shadow:1.4cqw 1.6cqw 0 #111}
+.hl em{font-style:normal;background:#FFE14A;color:#111;padding:0 2cqw;-webkit-text-stroke:0;text-shadow:none;display:inline-block;transform:rotate(-2deg)}
+.sel{position:absolute;left:6cqw;right:6cqw;top:28%;height:39%;border:1.5px solid var(--a2);pointer-events:none;border-radius:4px}
+.sel i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--a2);border-radius:50%}
+.sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+.float{position:absolute;left:50%;top:22%;translate:-50% -140%;display:flex;gap:2px;padding:4px;border-radius:14px;z-index:4}
+.float .ic{width:30px;height:30px;font-weight:700}
+.uz{position:absolute;display:none;pointer-events:none;background:rgba(122,92,255,.22);border:1.5px dashed rgba(255,255,255,.95);align-items:center;justify-content:center;font:600 9px Inter;color:#fff;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(2px)}
+.uz.t{left:0;right:0;top:0;height:14%}.uz.b{left:0;right:0;bottom:0;height:20%}.uz.r{right:0;top:44%;width:12%;height:36%}
+.safe .uz{display:flex}
+.gc{position:absolute;inset:0;display:none;pointer-events:none}.grid .gc{display:block}
+.gc .d{position:absolute;left:0;right:0;background:rgba(22,18,31,.62);backdrop-filter:blur(2px)}.gc .d1{top:0;height:12.5%}.gc .d2{bottom:0;height:12.5%}
+.gc .l{position:absolute;left:0;right:0;border-top:1.5px solid #fff}.gc .l1{top:12.5%}.gc .l2{bottom:12.5%}
+.gray .cover{filter:grayscale(1)}
+
+.side{right:16px;top:84px;bottom:100px;width:288px;border-radius:24px;padding:16px;overflow:auto}
+.side h4{font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:2px 0 10px;display:flex;justify-content:space-between}
+.tabs{display:flex;background:rgba(255,255,255,.6);border-radius:12px;padding:3px;margin-bottom:14px}
+.tabs span{flex:1;text-align:center;padding:6px;border-radius:9px;font-weight:600;color:var(--ink2)}
+.tabs span.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(90,70,170,.15)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--ink2)}
+.num{background:rgba(255,255,255,.8);border-radius:10px;height:32px;min-width:92px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font:500 12px 'JetBrains Mono';color:var(--ink)}
+.sws{display:flex;gap:6px}.sws i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}.sws i.on{box-shadow:0 0 0 2px var(--a2)}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.pre div{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:18px;overflow:hidden;border:1px solid var(--line)}
+.pre div.on{box-shadow:0 0 0 2px var(--a2)}
+.lay{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;border-radius:12px;color:var(--ink2)}
+.lay.on{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(90,70,170,.12)}
+.lay .t{width:24px;height:24px;border-radius:7px;background:#ddd}.lay .n{flex:1}.lay .w{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.score{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:rgba(255,255,255,.75);margin-top:12px}
+.score b{font:800 24px var(--disp);color:var(--ok)}
+
+.dock{left:50%;translate:-50% 0;bottom:20px;display:flex;align-items:center;gap:6px;padding:8px;border-radius:26px;z-index:5;width:max-content;max-width:calc(100% - 24px)}
+.d{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.7);border:1px solid var(--line);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.d:hover{transform:translateY(-6px) scale(1.12)}
+.d.on{background:var(--grad);color:#fff;border:0}
+.dock .sep{width:1px;height:30px;background:var(--line2);margin:0 4px}
+.dchip{height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.55)}
+.dchip[aria-pressed=true]{background:#fff;color:var(--a2);box-shadow:0 0 0 1.5px var(--a2)}
+.prompt{left:50%;translate:-50% 0;bottom:96px;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;z-index:5}
+.prompt input{flex:1;border:0;background:none;outline:0;font:inherit;min-width:0;color:var(--ink)}
+.spark{background:var(--grad);-webkit-background-clip:text;color:transparent;font-size:16px}
+.ctx{font:700 10px Inter;color:var(--a2);background:rgba(122,92,255,.12);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.toast{left:50%;translate:-50% 0;top:84px;padding:8px 8px 8px 14px;border-radius:14px;display:none;align-items:center;gap:12px;z-index:9;font-weight:600}
+.toast u{text-decoration:none;color:var(--a2)}
+
+/* mobile strip */
+.mobsec{max-width:1000px;margin:64px auto 0;padding:0 16px;text-align:center}
+.mobsec h2{font:800 clamp(28px,4vw,44px) var(--disp);letter-spacing:-.04em;margin-bottom:8px}
+.mobsec p{color:var(--ink2);margin-bottom:28px}
+.mobs{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.mob{width:270px;height:560px;border-radius:40px;background:#1a1626;padding:8px;box-shadow:0 30px 70px rgba(60,40,140,.3);text-align:left}
+.mob .scr{position:relative;height:100%;border-radius:33px;overflow:hidden;background:linear-gradient(180deg,#F6F0FF,#EAF3FF)}
+.mob .mtop{display:flex;justify-content:space-between;align-items:center;padding:16px 14px 6px;font-weight:700}
+.mob .mst{display:grid;place-items:center;height:calc(100% - 200px);padding:6px}
+.mob .mst .phone{height:100%;max-height:none;border-radius:22px;padding:5px}.mob .mst .cover{border-radius:17px}
+.mob .sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:28px;padding:10px 12px 12px}
+.mob .sheet::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:rgba(22,18,31,.15);margin:0 auto 10px}
+.mob .mdock{display:flex;justify-content:space-around}
+.mob .mdock .d{width:40px;height:40px;font-size:17px;border-radius:14px}
+.mob .prompt{position:static;translate:none;width:auto;margin-bottom:10px}
+.foot{padding:60px 16px;text-align:center;color:var(--ink3)}
+@media(max-width:1000px){.side{display:none}.stage{inset:76px 16px 160px}}
+</style>
+</head>
+<body>
+<div class="tag"><a href="ui-index.html">← All versions</a> · D · Glass</div>
+
+<header class="hero">
+  <div class="pillnote glass"><i></i>New · Say-it editing</div>
+  <h1>Covers that<br><span>stop the scroll.</span></h1>
+  <p>A soft, fast Reels cover studio. Crop-aware, readable at phone size, and it edits when you talk to it.</p>
+  <button class="btn pri">Open the studio</button> <button class="btn">Browse templates</button>
+</header>
+
+<div style="padding:0 16px"><div class="editor" id="ed">
+  <div class="abs glass top"><b>thumbly</b><span style="color:var(--ink3)">·</span><span>Stop doing this</span><span class="sp"></span><button class="ic">↶</button><button class="ic">↷</button><button class="btn sm">Preview ▾</button><button class="btn sm pri">Export</button></div>
+  <div class="abs glass toast" id="toast">Headline updated <u>Undo</u></div>
+
+  <div class="abs stage"><div class="phone"><div class="cover">
+    <div class="blob"></div><div class="hl" id="hl">Stop <em>doing</em> this</div>
+    <div class="sel"><i></i><i></i><i></i><i></i></div>
+    <div class="uz t">Top bar</div><div class="uz b">Caption + audio</div><div class="uz r"></div>
+    <div class="gc"><div class="d d1"></div><div class="d d2"></div><div class="l l1"></div><div class="l l2"></div></div>
+  </div></div></div>
+
+  <aside class="abs glass side">
+    <div class="tabs"><span class="on">Design</span><span>Layers</span><span>Check</span></div>
+    <h4>Text <span>Anton</span></h4>
+    <div class="row">Size<div class="num">172<span style="color:var(--ink3)">px</span></div></div>
+    <div class="row">Colour<div class="sws"><i style="background:#fff" class="on"></i><i style="background:#FFE14A"></i><i style="background:#FF4D8D"></i><i style="background:#7A5CFF"></i></div></div>
+    <h4 style="margin-top:14px">Styles</h4>
+    <div class="pre">
+      <div class="on" style="font-family:Anton;color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px 0 #111;background:#ddd">Aa</div>
+      <div style="font-family:Anton;background:linear-gradient(transparent 55%,#FFE14A 55%)">Aa</div>
+      <div style="color:#8ef;text-shadow:0 0 8px #4af;background:#0b1020">Aa</div>
+      <div style="font-family:serif;font-style:italic">Aa</div>
+      <div style="font-family:Anton;color:#fff;text-shadow:1px 1px 0 #e33,2px 2px 0 #e33,3px 3px 0 #a11;background:#ddd">Aa</div>
+      <div style="font-family:Cairo;font-weight:800;color:var(--a2)">عربي</div>
+    </div>
+    <h4>Layers <span>3</span></h4>
+    <div class="lay on"><span class="t" style="background:#fff;border:1px solid var(--line2)"></span><span class="n">Headline</span><span class="w"></span></div>
+    <div class="lay"><span class="t" style="background:#2b2320"></span><span class="n">Cutout</span></div>
+    <div class="lay"><span class="t" style="background:linear-gradient(135deg,#FFB347,#C2261B)"></span><span class="n">Background</span></div>
+    <div class="score"><b>92</b><div><strong>Readable at 110 px</strong><div style="color:var(--ink3);font-size:11px">Contrast 7.4:1</div></div></div>
+  </aside>
+
+  <div class="abs glass prompt"><span class="spark">✦</span><span class="ctx">Headline</span><input id="pin" placeholder="Try “make this bigger and pink”" aria-label="Ask Thumbly"><button class="btn sm pri" id="go">Go</button></div>
+
+  <div class="abs glass dock">
+    <button class="d on" aria-label="Select">➤</button><button class="d" aria-label="Text">T</button><button class="d" aria-label="Photo">🖼</button><button class="d" aria-label="Shape">◼</button><button class="d" aria-label="Stickers">★</button><button class="d" aria-label="Templates">▦</button>
+    <span class="sep"></span>
+    <button class="dchip" data-t="safe" aria-pressed="false">◫ Safe zones</button>
+    <button class="dchip" data-t="grid" aria-pressed="false">▦ 3:4</button>
+    <button class="dchip" data-t="gray" aria-pressed="false">◐ Gray</button>
+  </div>
+</div></div>
+
+<section class="mobsec">
+  <h2>Pocket-sized, too</h2>
+  <p>On a phone the dock stays under your thumb and everything else is a bottom sheet.</p>
+  <div class="mobs">
+    <div class="mob"><div class="scr">
+      <div class="mtop"><span>‹</span><span>Stop doing this</span><button class="btn sm pri">Export</button></div>
+      <div class="mst"><div class="phone"><div class="cover"><div class="blob"></div><div class="hl">Stop <em>doing</em> this</div></div></div></div>
+      <div class="glass sheet"><div class="prompt glass"><span class="spark">✦</span><input placeholder="Ask Thumbly…" aria-label="Ask"><button class="btn sm pri">Go</button></div>
+        <div class="mdock"><span class="d on">➤</span><span class="d">T</span><span class="d">🖼</span><span class="d">★</span><span class="d">▦</span></div></div>
+    </div></div>
+    <div class="mob show"><div class="scr">
+      <div class="mtop"><span>‹</span><span>Check</span><span></span></div>
+      <div class="mst"><div class="phone"><div class="cover"><div class="blob"></div><div class="hl">Stop <em>doing</em> this</div><div class="uz t" style="display:flex">Top bar</div><div class="uz b" style="display:flex">Caption</div><div class="uz r" style="display:flex"></div></div></div></div>
+      <div class="glass sheet"><div class="score" style="margin:0 0 8px"><b>92</b><div><strong>Readable</strong><div style="color:var(--ink3);font-size:11px">Grid crop OK</div></div></div><div class="score" style="margin:0;background:rgba(245,164,0,.14)"><b style="color:var(--warn)">!</b><div><strong>Under caption</strong><div style="color:var(--ink3);font-size:11px">Move up 120 px · Fix</div></div></div></div>
+    </div></div>
+  </div>
+</section>
+<div class="foot">D · Glass: soft gradient mesh, frosted panels, a dock toolbar. Try the dock chips and “Go”.</div>
+
+<script>
+var ed=document.getElementById('ed'),hl=document.getElementById('hl'),sz=17,tt=document.getElementById('toast');
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!on));ed.classList.toggle(b.dataset.t,!on)}});
+document.getElementById('go').onclick=function(){var v=document.getElementById('pin').value.toLowerCase();
+ if(/big/.test(v)){sz=Math.min(sz+2,22);hl.style.fontSize=sz+'cqw'}
+ if(/pink/.test(v))hl.querySelector('em').style.background='#FF4D8D';
+ if(/violet|purple/.test(v))hl.querySelector('em').style.background='#7A5CFF';
+ if(/yellow/.test(v))hl.querySelector('em').style.background='#FFE14A';
+ tt.style.display='flex';setTimeout(function(){tt.style.display='none'},2200)};
+</script>
+</body>
+</html>

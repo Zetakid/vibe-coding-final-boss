@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbly UI Versions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#FAF6F0;color:#151310;font:400 14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:64px 16px}
+.w{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(40px,7vw,80px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}
+h1 span{color:#FF5A1F}
+p.l{color:#5C554C;margin:14px 0 36px;max-width:60ch;font-size:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+a.c{display:block;text-decoration:none;color:inherit;border-radius:24px;overflow:hidden;border:1px solid #E4DCCF;background:#fff;box-shadow:0 8px 24px rgba(20,15,10,.08);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+a.c:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(20,15,10,.16)}
+.pv{height:190px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mini{width:70px;aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,#FFB347,#FF5A1F 55%,#C2261B);box-shadow:0 12px 30px rgba(0,0,0,.3);border:4px solid #111;position:relative}
+.mini::after{content:"STOP";position:absolute;left:6px;top:32%;font:400 14px Anton,Impact;color:#fff;-webkit-text-stroke:.5px #111}
+.ba{background:#FAF6F0}.ba .bar{position:absolute;left:12px;right:12px;top:12px;height:16px;border-radius:99px;background:#fff;border:1px solid #E4DCCF}
+.bb{background:#0B0B0D;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:14px 14px}
+.bb .pnl{position:absolute;right:12px;top:24px;bottom:24px;width:50px;border-radius:10px;background:#1c1c20;border:1px solid #ffffff18}
+.bb .pnl2{position:absolute;left:12px;top:60px;bottom:60px;width:18px;border-radius:8px;background:#1c1c20;border:1px solid #ffffff18}
+.bb .bar{position:absolute;left:50%;bottom:10px;translate:-50% 0;width:110px;height:16px;border-radius:8px;background:#1c1c20;border:1px solid #C6F13566}
+.bc{background:#FFF4D6}
+.bc .mini{border-color:#111;box-shadow:4px 4px 0 #111;transform:rotate(-3deg)}
+.bc .stk{position:absolute;right:16px;top:20px;background:#FF6BB5;border:2px solid #111;border-radius:99px;padding:2px 10px;font:800 10px Inter;box-shadow:2px 2px 0 #111;transform:rotate(6deg)}
+.bc .stk2{position:absolute;left:16px;bottom:24px;background:#36D9A0;border:2px solid #111;border-radius:99px;padding:2px 10px;font:800 10px Inter;box-shadow:2px 2px 0 #111;transform:rotate(-6deg)}
+.bd{background:radial-gradient(120px 100px at 10% 0,#FFD3E6,transparent),radial-gradient(140px 100px at 100% 20%,#D5CBFF,transparent),#F6F3FF}
+.bd .dk{position:absolute;left:50%;bottom:12px;translate:-50% 0;height:26px;width:120px;border-radius:14px;background:#ffffffb0;border:1px solid #fff;backdrop-filter:blur(6px);box-shadow:0 6px 16px #7a5cff33}
+.bd .mini{border-color:#2a2438;border-radius:16px}
+.tx{padding:18px}
+.tx b{font:800 20px 'Bricolage Grotesque';letter-spacing:-.03em;display:block}
+.tx small{display:block;color:#8E867B;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.tx p{color:#5C554C;margin-top:6px;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags i{font-style:normal;font-size:11px;font-weight:600;background:#F3EDE4;border-radius:99px;padding:3px 10px;color:#5C554C}
+table{width:100%;border-collapse:collapse;margin-top:44px;background:#fff;border:1px solid #E4DCCF;border-radius:20px;overflow:hidden;font-size:13px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #E4DCCF;vertical-align:top}
+th{background:#F3EDE4;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5C554C}
+tr:last-child td{border:0}
+.rec{margin-top:24px;padding:20px;border-radius:20px;background:#FFE6DA;border:1px solid #ffc9b0}
+.rec b{color:#c53d09}
+</style>
+</head>
+<body><div class="w">
+<h1>Four ways<br>it could <span>look.</span></h1>
+<p class="l">Each version is a live, interactive editor mock: safe-zone, grid-crop and grayscale toggles, plus the prompt bar. Open them and pick a direction, or tell me what to mix.</p>
+<div class="g">
+  <a class="c" href="UI.html"><div class="pv ba"><div class="bar"></div><div class="mini"></div></div><div class="tx"><small>A · Editorial</small><b>Cream &amp; Orange</b><p>Warm, confident, mtioon-inspired. Classic rail + stage + right-panel layout.</p><div class="tags"><i>Light + dark</i><i>Familiar</i><i>Safest</i></div></div></a>
+  <a class="c" href="ui-b-studio.html"><div class="pv bb"><div class="pnl2"></div><div class="mini"></div><div class="pnl"></div><div class="bar"></div></div><div class="tx"><small>B · Studio</small><b>Dark &amp; Pro</b><p>Full-bleed stage, floating glass panels, command-bar first, lime accent.</p><div class="tags"><i>Power users</i><i>Keyboard-first</i><i>Agencies</i></div></div></a>
+  <a class="c" href="ui-c-pop.html"><div class="pv bc"><span class="stk">SAFE ✓</span><div class="mini"></div><span class="stk2">SAY IT</span></div><div class="tx"><small>C · Pop</small><b>Playful Brutalist</b><p>Hard shadows, thick borders, stickers, speech-bubble prompt. Loud and fun.</p><div class="tags"><i>Creators</i><i>Memorable</i><i>Gen-Z</i></div></div></a>
+  <a class="c" href="ui-d-glass.html"><div class="pv bd"><div class="mini"></div><div class="dk"></div></div><div class="tx"><small>D · Glass</small><b>Soft Gradient</b><p>Frosted panels, dock-style toolbar, mobile-first feel, pink-to-violet accent.</p><div class="tags"><i>Mobile-first</i><i>Friendly</i><i>Premium</i></div></div></a>
+</div>
+
+<table>
+<tr><th></th><th>A · Editorial</th><th>B · Studio</th><th>C · Pop</th><th>D · Glass</th></tr>
+<tr><td><b>Feels like</b></td><td>mtioon, Notion</td><td>Linear, Figma</td><td>Gumroad, Canva Kids</td><td>Apple, Arc</td></tr>
+<tr><td><b>Layout</b></td><td>Rail · stage · panel</td><td>Floating panels, full-bleed</td><td>Chunky sidebar + sticker cards</td><td>Bottom dock + side sheet</td></tr>
+<tr><td><b>Accent</b></td><td>Orange</td><td>Lime</td><td>Violet + pink + yellow</td><td>Pink → violet gradient</td></tr>
+<tr><td><b>Best for</b></td><td>Everyone, broad appeal</td><td>Agencies, power users</td><td>Solo creators, personality</td><td>Mobile-heavy audience</td></tr>
+<tr><td><b>Build cost</b></td><td>Low</td><td>Medium (floating layout)</td><td>Low</td><td>Medium (blur perf)</td></tr>
+<tr><td><b>Risk</b></td><td>Less distinctive</td><td>Intimidating for beginners</td><td>May feel unserious to brands</td><td>Blur can be slow on old devices; contrast needs care</td></tr>
+</table>
+
+<div class="rec"><b>My pick:</b> start with <b>A</b>'s structure (fastest to build, easiest to learn) and borrow <b>D</b>'s floating prompt bar and bottom-sheet mobile approach. Keep <b>B</b>'s dark theme as the dark mode. Say the word if you'd rather go a different way, or mix and I'll build a fifth.</div>
+</div></body>
+</html>

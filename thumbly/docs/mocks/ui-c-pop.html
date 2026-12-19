@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thumbly UI · C Pop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Anton&family=Cairo:wght@800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4D6;--paper:#FFFFFF;--ink:#111;--ink2:#4a4538;
+  --violet:#7B5CFF;--pink:#FF6BB5;--yellow:#FFD83D;--mint:#36D9A0;--orange:#FF7A2F;--sky:#5CC8FF;
+  --b:2.5px solid var(--ink);--sh:4px 4px 0 var(--ink);--sh2:6px 6px 0 var(--ink);
+  --disp:'Bricolage Grotesque','Inter',sans-serif;
+  --pad:16px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(#0000001a 1.2px,transparent 1.2px);background-size:22px 22px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.tag{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:99;background:var(--paper);border:var(--b);border-radius:999px;padding:5px 12px;font:700 11px Inter;box-shadow:3px 3px 0 var(--ink)}
+.tag a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:var(--b);border-radius:14px;background:var(--paper);font-weight:700;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--violet);color:#fff}
+.btn.yel{background:var(--yellow)}
+.btn.sm{height:36px;padding:0 12px;border-radius:10px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero */
+.hero{max-width:1100px;margin:0 auto;padding:96px var(--pad) 40px;text-align:center;position:relative}
+.hero h1{font-family:var(--disp);font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(46px,11vw,120px)}
+.hero h1 mark{background:var(--yellow);padding:0 .12em;border:var(--b);border-radius:.14em;display:inline-block;transform:rotate(-2.5deg);box-shadow:var(--sh2)}
+.hero p{margin:22px auto 26px;max-width:46ch;font-size:clamp(15px,2.2vw,17px);color:var(--ink2)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sticker{position:absolute;font-weight:800;border:var(--b);border-radius:999px;padding:6px 14px;box-shadow:var(--sh);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.st1{left:6%;top:120px;background:var(--mint);transform:rotate(-8deg)}
+.st2{right:6%;top:170px;background:var(--pink);transform:rotate(7deg)}
+.st3{left:14%;top:330px;background:var(--sky);transform:rotate(5deg)}
+
+/* editor shell */
+.editor{position:relative;max-width:1240px;margin:16px auto 0;border:var(--b);border-radius:28px;background:var(--paper);box-shadow:10px 10px 0 var(--ink);overflow:hidden;display:grid;grid-template-columns:92px minmax(0,1fr) 300px;grid-template-rows:64px 1fr;height:740px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:var(--b);background:var(--yellow);min-width:0}
+.top .logo{font:800 22px var(--disp);letter-spacing:-.04em}
+.top .name{background:var(--paper);border:var(--b);border-radius:10px;padding:5px 12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top .sp{flex:1}
+.left{border-right:var(--b);display:flex;flex-direction:column;gap:10px;padding:12px 10px;background:#FFFAEB}
+.tool{border:var(--b);border-radius:14px;background:var(--paper);display:grid;place-items:center;padding:8px 0 6px;gap:2px;font:700 10px Inter;box-shadow:3px 3px 0 var(--ink);transition:.1s}
+.tool span{font-size:20px;line-height:1}
+.tool:hover{transform:translate(-1px,-1px)}
+.tool.on{background:var(--violet);color:#fff}
+.stagewrap{background:#EFE6FF;background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:28px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;min-width:0}
+.phone{height:430px;aspect-ratio:9/16;border:var(--b);border-radius:30px;background:#111;padding:7px;box-shadow:var(--sh2);transform:rotate(-1.2deg);transition:transform .3s;flex:none}
+.phone:hover{transform:rotate(0)}
+.cover{position:relative;height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#FFB347 0%,#FF5A1F 55%,#C2261B 100%);container-type:inline-size}
+.blob{position:absolute;left:50%;bottom:0;width:78%;aspect-ratio:1/1.15;transform:translateX(-50%);background:linear-gradient(#2b2320,#15100e);border-radius:50% 50% 8% 8%/45% 45% 8% 8%;box-shadow:0 0 0 2.2cqw #fff}
+.blob::after{content:"";position:absolute;left:50%;top:-24%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#2b2320;box-shadow:0 0 0 2.2cqw #fff}
+.hl{position:absolute;left:8cqw;right:8cqw;top:30%;font-family:Anton,Impact;text-transform:uppercase;color:#fff;font-size:17cqw;line-height:.92;-webkit-text-stroke:.8cqw #111;paint-order:stroke fill;text-shadow:1.4cqw 1.6cqw 0 #111}
+.hl em{font-style:normal;background:#FFE14A;color:#111;padding:0 2cqw;-webkit-text-stroke:0;text-shadow:none;display:inline-block;transform:rotate(-2deg)}
+.sel{position:absolute;left:6cqw;right:6cqw;top:28%;height:39%;border:2px solid var(--violet);pointer-events:none}
+.sel i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--violet);border-radius:3px}
+.sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+.uz{position:absolute;display:none;pointer-events:none;background:rgba(123,92,255,.28);border:2px dashed #fff;align-items:center;justify-content:center;font:800 10px Inter;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.uz.t{left:0;right:0;top:0;height:14%}.uz.b{left:0;right:0;bottom:0;height:20%}.uz.r{right:0;top:44%;width:12%;height:36%}
+.safe .uz{display:flex}
+.gc{position:absolute;inset:0;display:none;pointer-events:none}.grid .gc{display:block}
+.gc .d{position:absolute;left:0;right:0;background:rgba(17,17,17,.7)}.gc .d1{top:0;height:12.5%}.gc .d2{bottom:0;height:12.5%}
+.gc .l{position:absolute;left:0;right:0;border-top:2px solid var(--yellow)}.gc .l1{top:12.5%}.gc .l2{bottom:12.5%}
+.gray .cover{filter:grayscale(1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{height:36px;padding:0 14px;border:var(--b);border-radius:999px;background:var(--paper);font-weight:700;font-size:12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--mint)}
+.bubble{width:min(480px,100%);display:flex;align-items:center;gap:10px;background:var(--paper);border:var(--b);border-radius:22px;padding:8px 8px 8px 14px;box-shadow:var(--sh);position:relative}
+.bubble::before{content:"";position:absolute;left:28px;top:-11px;width:18px;height:18px;background:var(--paper);border-left:var(--b);border-top:var(--b);transform:rotate(45deg)}
+.bubble input{flex:1;border:0;outline:0;font:inherit;font-weight:600;background:none;min-width:0;font-size:16px}
+.bubble .ctx{font:800 10px Inter;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* right panel */
+.right{border-left:var(--b);background:#FFFAEB;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.mtabs{display:none}
+.card{background:var(--paper);border:var(--b);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.card h4{font:800 12px Inter;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;justify-content:space-between}
+.right .card:nth-of-type(1){transform:rotate(.6deg)}.right .card:nth-of-type(2){transform:rotate(-.5deg)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.num{border:2px solid var(--ink);border-radius:9px;height:32px;min-width:88px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:700 12px 'JetBrains Mono'}
+.sws{display:flex;gap:8px}.sws i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink)}.sws i.on{box-shadow:0 0 0 3px var(--violet)}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pre div{aspect-ratio:1;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-size:20px;background:#FFF4D6;overflow:hidden}
+.pre div.on{box-shadow:0 0 0 3px var(--violet)}
+.lay{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px;border-radius:10px;font-weight:600}
+.lay.on{background:var(--yellow);border:2px solid var(--ink)}
+.lay .t{width:26px;height:26px;border-radius:6px;border:2px solid var(--ink);background:#eee;flex:none}
+.lay .n{flex:1}.lay .w{width:10px;height:10px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
+.score{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border:var(--b);border-radius:14px;background:var(--mint)}
+.score.warn{background:var(--yellow)}
+.score b{font:800 26px var(--disp)}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) rotate(-2deg);background:var(--mint);border:var(--b);border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:var(--sh);display:none;z-index:9;white-space:nowrap}
+
+/* mobile showcase (desktop only) */
+.mobsec{max-width:1100px;margin:80px auto 0;padding:0 var(--pad);text-align:center}
+.mobsec h2{font:800 clamp(30px,5vw,52px)/1 var(--disp);letter-spacing:-.04em}
+.mobsec h2 mark{background:var(--pink);border:var(--b);border-radius:.14em;padding:0 .12em;display:inline-block;transform:rotate(2deg);box-shadow:var(--sh)}
+.mobsec>p{color:var(--ink2);margin:16px auto 34px;max-width:52ch}
+.mobs{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.mob{width:280px;height:580px;border:var(--b);border-radius:40px;background:#111;padding:8px;box-shadow:var(--sh2);text-align:left;flex:none}
+.mob:nth-child(1){transform:rotate(-2deg)}.mob:nth-child(3){transform:rotate(2deg)}
+.mscr{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#EFE6FF;background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:24px 24px;display:flex;flex-direction:column}
+.mtop{display:flex;align-items:center;gap:8px;padding:14px 12px 10px;background:var(--yellow);border-bottom:var(--b)}
+.mtop b{font:800 16px var(--disp);letter-spacing:-.03em;flex:1}
+.mstage{flex:1;min-height:0;display:grid;place-items:center;padding:10px}
+.mstage .phone{height:100%;max-height:300px;border-radius:24px;padding:5px;box-shadow:4px 4px 0 var(--ink)}
+.mstage .cover{border-radius:18px}
+.mbar{display:flex;gap:6px;justify-content:space-around;padding:8px 8px 14px;background:#FFFAEB;border-top:var(--b)}
+.mbar .tool{flex:1;padding:6px 0 4px;border-radius:12px;font-size:9px;box-shadow:2px 2px 0 var(--ink)}
+.mbar .tool span{font-size:17px}
+.msheet{position:absolute;left:0;right:0;bottom:0;background:#FFFAEB;border-top:var(--b);border-radius:26px 26px 0 0;padding:8px 12px 14px;box-shadow:0 -6px 0 rgba(17,17,17,.12)}
+.msheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--ink);margin:0 auto 10px}
+.msheet .mtabs{display:flex}
+.foot{padding:60px 16px calc(60px + env(safe-area-inset-bottom));text-align:center;font-weight:600}
+
+/* ============ TABLET ============ */
+@media(max-width:1100px){
+  .editor{grid-template-columns:84px minmax(0,1fr) 260px}
+  .sticker{display:none}
+}
+
+/* ============ MOBILE APP LAYOUT ============ */
+@media(max-width:820px){
+  :root{--pad:12px}
+  .hero{padding-top:84px}
+  .hero .cta .btn{flex:1 1 200px}
+  .editor{
+    display:flex;flex-direction:column;height:auto;min-height:calc(100dvh - 24px);
+    margin:12px 8px 0;border-radius:24px;box-shadow:6px 6px 0 var(--ink);
+  }
+  .top{height:56px;padding:0 10px;order:1;flex:none}
+  .top .btn.sm.hide-m{display:none}
+  .top .name{max-width:44vw}
+  .stagewrap{order:2;padding:14px 10px 16px;gap:12px}
+  .phone{height:clamp(300px,50dvh,470px);border-radius:26px;padding:6px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding:2px 4px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{height:40px;flex:none}
+  .bubble{border-radius:20px}
+  .btn.sm{height:40px}
+  .right{order:3;border-left:0;border-top:var(--b);overflow:visible;padding:12px;gap:12px}
+  .mtabs{display:flex;gap:8px;position:sticky;top:0;z-index:2}
+  .mtabs button{flex:1;height:44px;border:var(--b);border-radius:14px;background:var(--paper);font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+  .mtabs button[aria-selected=true]{background:var(--yellow)}
+  .right .card{display:none;transform:none!important}
+  .right[data-p=style] .card[data-p=style],.right[data-p=layers] .card[data-p=layers],.right[data-p=check] .card[data-p=check]{display:block}
+  .pre{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pre div{font-size:16px}
+  .left{
+    order:4;position:sticky;bottom:0;z-index:5;flex-direction:row;gap:6px;justify-content:space-between;
+    border-right:0;border-top:var(--b);padding:8px 8px calc(10px + env(safe-area-inset-bottom));
+  }
+  .left .tool{flex:1;min-width:0;padding:7px 0 5px;box-shadow:2px 2px 0 var(--ink);font-size:9px}
+  .left .tool span{font-size:19px}
+  .toast{bottom:96px}
+  .mobsec{display:none}
+}
+@media(max-width:380px){
+  .top .logo{display:none}
+  .pre{grid-template-columns:repeat(3,1fr)}
+}
+@media(hover:none){.btn:hover,.tool:hover{transform:none;box-shadow:var(--sh)}.phone:hover{transform:rotate(-1.2deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tag"><a href="ui-index.html">← All versions</a> · C · Pop</div>
+
+<header class="hero">
+  <span class="sticker st1">Safe zones ✓</span><span class="sticker st2">Say it → done</span><span class="sticker st3">Arabic ready</span>
+  <h1>Make covers<br>people <mark>tap.</mark></h1>
+  <p>A cheerful, no-design-degree-needed Reels cover maker. Drop a photo, type a hook, ship it. Works on your phone, too.</p>
+  <div class="cta"><button class="btn pri">Start a cover →</button><button class="btn yel">See templates</button></div>
+</header>
+
+<div style="padding:0 var(--pad)"><div class="editor" id="ed">
+  <div class="top"><span class="logo">thumbly</span><span class="name">Stop doing this ✎</span><span class="sp"></span><button class="btn sm hide-m" aria-label="Undo">↶</button><button class="btn sm hide-m" aria-label="Redo">↷</button><button class="btn sm hide-m">Preview ▾</button><button class="btn sm pri">Export ↓</button></div>
+
+  <div class="left" role="toolbar" aria-label="Tools">
+    <button class="tool on"><span>➤</span>Select</button>
+    <button class="tool"><span>T</span>Text</button>
+    <button class="tool"><span>🖼</span>Photo</button>
+    <button class="tool"><span>◼</span>Shape</button>
+    <button class="tool"><span>★</span>Stickers</button>
+    <button class="tool"><span>▦</span>Looks</button>
+  </div>
+
+  <div class="stagewrap">
+    <div class="phone"><div class="cover">
+      <div class="blob"></div><div class="hl" id="hl">Stop <em>doing</em> this</div>
+      <div class="sel"><i></i><i></i><i></i><i></i></div>
+      <div class="uz t">Top bar</div><div class="uz b">Caption + audio</div><div class="uz r"></div>
+      <div class="gc"><div class="d d1"></div><div class="d d2"></div><div class="l l1"></div><div class="l l2"></div></div>
+    </div></div>
+    <div class="chips">
+      <button class="chip" data-t="safe" aria-pressed="false">Safe zones</button>
+      <button class="chip" data-t="grid" aria-pressed="false">Grid crop</button>
+      <button class="chip" data-t="gray" aria-pressed="false">Black &amp; white</button>
+      <button class="chip" aria-pressed="false">Phone size</button>
+      <button class="chip" aria-pressed="false">Feed mock</button>
+    </div>
+    <div class="bubble"><span class="ctx">Headline</span><input id="pin" placeholder="Make it bigger…" aria-label="Ask Thumbly" enterkeyhint="send"><button class="btn sm pri" id="go">Do it</button></div>
+  </div>
+
+  <aside class="right" id="rp" data-p="style">
+    <div class="mtabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="style">Style</button>
+      <button role="tab" aria-selected="false" data-tab="layers">Layers</button>
+      <button role="tab" aria-selected="false" data-tab="check">Check</button>
+    </div>
+    <div class="card" data-p="style"><h4>Text <span>Anton</span></h4>
+      <div class="row">Size<div class="num">172<span>px</span></div></div>
+      <div class="row">Colour<div class="sws"><i style="background:#fff" class="on"></i><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i><i style="background:var(--mint)"></i></div></div>
+      <div class="pre" style="margin-top:10px">
+        <div class="on" style="font-family:Anton;color:#fff;-webkit-text-stroke:1px #111;text-shadow:2px 2px 0 #111">Aa</div>
+        <div style="font-family:'Permanent Marker';background:linear-gradient(transparent 55%,var(--yellow) 55%)">Aa</div>
+        <div style="font-family:Cairo;font-weight:800;color:var(--violet)">عربي</div>
+      </div>
+    </div>
+    <div class="card" data-p="layers"><h4>Layers <span>3</span></h4>
+      <div class="lay on"><span class="t" style="background:#fff"></span><span class="n">Headline</span><span class="w" title="Under caption"></span></div>
+      <div class="lay"><span class="t" style="background:#2b2320"></span><span class="n">Cutout</span></div>
+      <div class="lay"><span class="t" style="background:linear-gradient(135deg,#FFB347,#C2261B)"></span><span class="n">Background</span></div>
+    </div>
+    <div class="card" data-p="check"><h4>Check <span>2 things</span></h4>
+      <div class="score" style="margin-top:0"><b>92</b><div><strong>Easy to read!</strong><div style="font-size:11px">at 110 px wide</div></div></div>
+      <div class="score warn"><b>!</b><div><strong>Under the caption</strong><div style="font-size:11px">Move up 120 px · <u>Fix it</u></div></div></div>
+    </div>
+  </aside>
+  <div class="toast" id="toast">Done! Undo?</div>
+</div></div>
+
+<!-- mobile showcase: only on wide screens -->
+<section class="mobsec">
+  <h2>Built for <mark>thumbs</mark> too</h2>
+  <p>On a phone the editor turns into an app: cover on top, tabs for style, layers and checks, tools pinned under your thumb. Shrink this window to try the real thing.</p>
+  <div class="mobs">
+    <div class="mob"><div class="mscr">
+      <div class="mtop"><b>thumbly</b><button class="btn sm pri" style="height:32px">Export</button></div>
+      <div class="mstage"><div class="phone" style="transform:none"><div class="cover"><div class="blob"></div><div class="hl">Stop <em>doing</em> this</div><div class="sel"><i></i><i></i><i></i><i></i></div></div></div></div>
+      <div class="mbar"><button class="tool on"><span>➤</span>Select</button><button class="tool"><span>T</span>Text</button><button class="tool"><span>🖼</span>Photo</button><button class="tool"><span>★</span>Stickers</button><button class="tool"><span>▦</span>Looks</button></div>
+    </div></div>
+    <div class="mob"><div class="mscr">
+      <div class="mtop"><b>thumbly</b><button class="btn sm pri" style="height:32px">Export</button></div>
+      <div class="mstage" style="align-items:start"><div class="phone" style="transform:none;max-height:210px"><div class="cover"><div class="blob"></div><div class="hl">Stop <em>doing</em> this</div></div></div></div>
+      <div class="msheet" style="height:54%">
+        <div class="mtabs" style="gap:6px;margin-bottom:10px"><button class="chip" style="flex:1;background:var(--yellow)">Style</button><button class="chip" style="flex:1">Layers</button><button class="chip" style="flex:1">Check</button></div>
+        <div class="row">Size<div class="num">172<span>px</span></div></div>
+        <div class="row">Colour<div class="sws"><i style="background:#fff" class="on"></i><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i></div></div>
+        <div class="pre" style="grid-template-columns:repeat(6,1fr);margin-top:6px"><div class="on" style="font-family:Anton;font-size:13px">Aa</div><div style="font-family:'Permanent Marker';font-size:13px">Aa</div><div style="font-size:11px;font-family:Cairo">عربي</div><div style="font-size:13px;font-family:serif;font-style:italic">Aa</div><div style="font-size:13px;color:#e33;font-family:Anton">Aa</div><div style="font-size:13px;background:#111;color:#7CF">Aa</div></div>
+      </div>
+    </div></div>
+    <div class="mob"><div class="mscr safe">
+      <div class="mtop"><b>Check</b><button class="btn sm pri" style="height:32px">Export</button></div>
+      <div class="mstage" style="align-items:start"><div class="phone" style="transform:none;max-height:230px"><div class="cover"><div class="blob"></div><div class="hl">Stop <em>doing</em> this</div><div class="uz t" style="display:flex">Top bar</div><div class="uz b" style="display:flex">Caption</div><div class="uz r" style="display:flex"></div></div></div></div>
+      <div class="msheet" style="height:46%"><div class="score" style="margin-top:0"><b>92</b><div><strong>Easy to read!</strong><div style="font-size:11px">at 110 px wide</div></div></div><div class="score warn"><b>!</b><div><strong>Under the caption</strong><div style="font-size:11px">Move up 120 px · <u>Fix it</u></div></div></div></div>
+    </div></div>
+  </div>
+</section>
+<div class="foot">C · Pop: playful neo-brutalist, hard shadows, sticker energy. Responsive from 320 px up. Try the chips, tabs and “Do it”.</div>
+
+<script>
+var ed=document.getElementById('ed'),hl=document.getElementById('hl'),sz=17,tt=document.getElementById('toast'),rp=document.getElementById('rp');
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!on));ed.classList.toggle(b.dataset.t,!on)}});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){
+  rp.dataset.p=b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});
+}});
+document.querySelectorAll('.left .tool').forEach(function(b){b.onclick=function(){document.querySelectorAll('.left .tool').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+function run(){var v=document.getElementById('pin').value.toLowerCase();
+ if(/big/.test(v)){sz=Math.min(sz+2,22);hl.style.fontSize=sz+'cqw'}
+ if(/orange/.test(v))hl.querySelector('em').style.background='#FF7A2F';
+ if(/pink/.test(v))hl.querySelector('em').style.background='#FF6BB5';
+ if(/yellow/.test(v))hl.querySelector('em').style.background='#FFE14A';
+ tt.style.display='block';setTimeout(function(){tt.style.display='none'},2000)}
+document.getElementById('go').onclick=run;
+document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')run()});
+</script>
+</body>
+</html>

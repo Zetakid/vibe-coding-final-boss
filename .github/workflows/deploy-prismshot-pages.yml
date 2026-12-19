@@ -1,4 +1,4 @@
-name: Deploy Prismshot to GitHub Pages
+name: Deploy projects to GitHub Pages
 
 # GitHub Actions only ever looks at .github/workflows at the REPO ROOT — this
 # file lives here (not inside prismshot/.github/workflows, which GitHub
@@ -9,20 +9,30 @@ name: Deploy Prismshot to GitHub Pages
 #
 # A GitHub repo can only serve ONE live Pages site, and the artifact
 # uploaded below becomes that entire site's root — there's no such thing as
-# "the repo's own sub-path" for free. So the build output is staged into a
-# `prismshot/` folder INSIDE the uploaded artifact (see "Stage output under
-# prismshot/" below), landing it at /vibe-coding-final-boss/prismshot/
-# rather than at the site root. If another vibe-coded project in this repo
-# ever wants its own live sub-path too, it has to be folded into THIS
-# workflow the same way — built alongside prismshot, staged into its own
-# sibling folder in the same artifact — rather than added as a second,
-# independent deploy-pages workflow.
+# "the repo's own sub-path" for free. So every project's build output is
+# staged into its own sibling folder INSIDE the one uploaded artifact (see
+# "Stage output" below):
+#
+#   /vibe-coding-final-boss/prismshot/   <- prismshot (pnpm, Node 20)
+#   /vibe-coding-final-boss/thumbly/     <- thumbly   (npm,  Node 22)
+#
+# A new vibe-coded project that wants its own live sub-path must be folded
+# into THIS workflow the same way (build it here, copy its output into
+# _site/<name>/) rather than added as a second, independent deploy-pages
+# workflow — a second deploy would replace this whole site.
+#
+# If either build fails, nothing is deployed and the currently live site is
+# left exactly as it was.
+#
+# (The filename is unchanged so the existing run history and any links to it
+# keep working.)
 
 on:
   push:
     branches: [main]
     paths:
       - "prismshot/**"
+      - "thumbly/**"
       - ".github/workflows/deploy-prismshot-pages.yml"
   workflow_dispatch:
 
@@ -38,12 +48,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: prismshot
     steps:
       - uses: actions/checkout@v4
 
+      # ---------------------------------------------------------------- prismshot
       # `version` is explicit rather than left to auto-detection — that reads
       # the repo ROOT's package.json, which belongs to this multi-project
       # repo and has no `packageManager` field of its own (only
@@ -58,10 +66,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: prismshot/pnpm-lock.yaml
 
-      - name: Install dependencies
+      - name: Install prismshot dependencies
+        working-directory: prismshot
         run: pnpm install --frozen-lockfile
 
-      - name: Build static export
+      - name: Build prismshot static export
+        working-directory: prismshot
         run: pnpm --filter web build
         env:
           # Read by apps/web/next.config.ts to turn on `output: "export"` +
@@ -71,28 +81,47 @@ jobs:
           # places these files within the uploaded artifact.
           NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss/prismshot
 
-      # The uploaded artifact becomes the WHOLE Pages site, so prismshot's
-      # build output is copied into its own `prismshot/` folder inside a
-      # fresh staging directory, rather than uploading `out/` as the site
-      # root directly — that would leave nothing at /prismshot/ at all
+      # ------------------------------------------------------------------ thumbly
+      # Next 16 wants a recent Node; the switch happens after prismshot is
+      # built so prismshot keeps the Node version it was set up with.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install thumbly dependencies
+        working-directory: thumbly
+        run: npm ci
+
+      - name: Build thumbly static export
+        working-directory: thumbly
+        run: npm run build
+        env:
+          # Same convention as prismshot: read by thumbly/next.config.ts to
+          # turn on `output: "export"` + basePath. Unset locally.
+          NEXT_PUBLIC_BASE_PATH: /vibe-coding-final-boss/thumbly
+
+      # ------------------------------------------------------------------- stage
+      # The uploaded artifact becomes the WHOLE Pages site, so each project's
+      # build output is copied into its own folder inside a fresh staging
+      # directory, rather than uploading one project's `out/` as the site
+      # root directly — that would leave nothing at /<project>/ at all
       # (confirmed live: every asset 404/503'd on the first deploy attempt).
-      # A second project would add an equivalent copy step into its own
-      # sibling folder here, in the same staging directory.
-      - name: Stage output under prismshot/
+      - name: Stage output
         run: |
-          mkdir -p _site/prismshot
-          cp -r apps/web/out/. _site/prismshot/
+          mkdir -p _site/prismshot _site/thumbly
+          cp -r prismshot/apps/web/out/. _site/prismshot/
+          cp -r thumbly/out/. _site/thumbly/
 
       # GitHub Pages runs everything through Jekyll by default, which ignores
       # any path starting with an underscore — Next's own `_next/` asset
       # folder would silently 404 without this. One `.nojekyll` at the
-      # staging root covers the whole site, not just prismshot's folder.
+      # staging root covers the whole site, every project included.
       - name: Disable Jekyll processing
         run: touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: prismshot/_site
+          path: _site
 
   deploy:
     needs: build
